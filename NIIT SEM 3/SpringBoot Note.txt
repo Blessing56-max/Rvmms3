@@ -1,0 +1,76 @@
+Spring Boot & The Backend Bridge
+
+Topic: Building the "Engine" for your React Apps
+
+Goal: To show students how to build a REST API that their React (Web) and React Native (Mobile) apps will eventually talk to.
+
+1. The Objectives
+By the end of this session, students will be able to:
+Explain the role of a Backend in a Full-Stack application.
+Understand the Spring Boot project structure.
+Create a simple REST Controller to send data to a React frontend.
+
+2. What is Spring Boot? (The Semester 3 View)
+For Semester 3, don't just call it a "Java framework." Explain it in relation to their other modules: React/React Native (The UI): What the user sees and touches.
+Spring Boot (The Backend): The "Brain" that stays on the server, handles the database, and sends data to the UI.
+
+3. The Essential Tools
+To keep your laptop light, remind students they need:
+JDK 17+: The foundation.
+Maven: To manage dependencies (think of this like npm for Java).
+VS Code (with Spring Boot Extension Pack): Since you're already using VS Code for React, this saves space instead of installing the heavy IntelliJ IDEA.
+
+4. Practical: Your First REST API
+We will create a service that sends a "Welcome" message that a React app can eventually fetch.
+
+Step 1: The Initializr (Online)
+Go to start.spring.io.
+Choose Maven, Java, and Spring Boot 3.2.x.
+Add "Spring Web" as the only dependency.
+Generate and Unzip.
+
+Step 2: The Code (Simple & Fast)
+Create StudentController.java:
+
+
+Step 3: Run and Test
+Run the app (press F5 in VS Code).
+Go to localhost:8080/api/info.
+
+The Result: They will see a JSON object.
+💡 Tip: The Big Picture
+"In Semester 2, you built the Face (React). Today, we are building the Heart (Spring Boot). In our next classes, we will learn how to make the Face talk to the Heart using Fetch API or Axios."
+
+
+
+On the project:
+
+Classroom Strategy: Why these keywords?
+
+When you run this in the lab, explain the significance of the four keywords used in the keyAnswers array:
+
+generate: Teaches them that we don't start from scratch; we use the Spring Initializr.
+
+@RestController: This is the "Magic Annotation." Tell them, "Without this, your Java class is just a normal file. With this, it becomes a Web Server."
+
+@GetMapping: This tells Spring, "When someone visits this URL, trigger this specific method."
+
+localhost:8080: The default "Home" of every Spring Boot app.
+
+💡 Instructor's "Pro Tip" for the Demo
+To make this really "pop" on the projector:
+The "Wait" Effect: The Thread.sleep(600) makes it look like the Java Virtual Machine (JVM) is actually starting up.
+
+The "Bean" Joke: In Spring Boot, objects are called "Beans." When the code prints BEAN CREATED, it’s a tiny inside joke for Java developers that will help them remember the terminology.
+
+📝 Final Checklist for your 2nd Class
+Semester 2 Recap: Mention how the React fetch() will call this localhost:8080.
+Semester 3 New Topic: Explain that Annotations (the @ symbols) are the most important part of Spring.
+
+📝 Practical Homework (Offline Practice)
+Task: "The Profile API"
+Create a new endpoint /api/profile.
+Make it return your Name, School (NIIT), and Current Semester.
+Submission: A screenshot of the JSON output in the browser.
+🚀 Space-Saving Strategy
+You don't need to install heavy Databases like MySQL yet. Use H2 Database (it runs in the computer's RAM and uses 0MB of disk space).
